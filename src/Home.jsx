@@ -1,12 +1,16 @@
 
 import React, { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import "./Home.css";
 
 function Home() {
+
   const [search, setSearch] = useState("");
 
+  const navigate = useNavigate();
+
   const goTo = (path) => {
-    window.location.href = path;
+    navigate(path);
   };
 
   const categories = [
@@ -52,6 +56,7 @@ function Home() {
   ];
 
   const handleSearch = (e) => {
+
     e.preventDefault();
 
     const value = search.toLowerCase().trim();
@@ -70,40 +75,30 @@ function Home() {
   };
 
   return (
+
     <div className="hm-page">
 
       {/* NAVBAR */}
 
       <header className="hm-navbar">
+
         <div className="hm-nav-inner">
 
-          <a href="/" className="hm-logo">
+          <Link to="/home" className="hm-logo">
             TagoreVeera's <span>Fresh Mart</span>
             <small>FRESHNESS YOU CAN TRUST</small>
-          </a>
+          </Link>
 
           <div className="hm-location">
             <span>DELIVERING TO</span>
             <strong>Your Location</strong>
           </div>
 
-          <nav className="hm-nav-links">
-            <a href="/">Home</a>
-            <a href="/veg">Vegetables</a>
-            <a href="/nonveg">Non-Veg</a>
-            <a href="/aboutus">About Us</a>
-          </nav>
-
-          <button
-            className="hm-login"
-            onClick={() => goTo("/veg")}
-          >
-            Shop Now
-          </button>
+          
 
         </div>
-      </header>
 
+      </header>
 
       {/* HERO SECTION */}
 
@@ -130,6 +125,7 @@ function Home() {
           </p>
 
           <div className="hm-hero-buttons">
+
             <button onClick={() => goTo("/veg")}>
               Start Shopping →
             </button>
@@ -140,6 +136,7 @@ function Home() {
             >
               Explore Non-Veg
             </button>
+
           </div>
 
           <div className="hm-trust">
@@ -151,7 +148,6 @@ function Home() {
         </div>
 
       </section>
-
 
       {/* SEARCH SECTION */}
 
@@ -195,7 +191,6 @@ function Home() {
 
       </section>
 
-
       {/* CATEGORY SECTION */}
 
       <section className="hm-category-section">
@@ -212,7 +207,10 @@ function Home() {
 
           {categories.map((item, index) => (
 
-            <div className={`hm-category-card ${item.className}`} key={index}>
+            <div
+              className={`hm-category-card ${item.className}`}
+              key={index}
+            >
 
               <img src={item.image} alt={item.name} />
 
@@ -237,7 +235,6 @@ function Home() {
         </div>
 
       </section>
-
 
       {/* OFFER BANNER */}
 
@@ -265,14 +262,15 @@ function Home() {
         </div>
 
         <div className="hm-offer-image">
+
           <img
             src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop"
             alt="Fresh market vegetables"
           />
+
         </div>
 
       </section>
-
 
       {/* POPULAR PRODUCTS */}
 
@@ -312,7 +310,6 @@ function Home() {
 
       </section>
 
-
       {/* WHY CHOOSE US */}
 
       <section className="hm-benefits">
@@ -346,7 +343,6 @@ function Home() {
 
       </section>
 
-
       {/* FOOTER */}
 
       <footer className="hm-footer">
@@ -363,10 +359,10 @@ function Home() {
 
           <div className="hm-footer-links">
             <h3>Quick Links</h3>
-            <a href="/">Home</a>
-            <a href="/veg">Vegetables</a>
-            <a href="/nonveg">Non-Veg</a>
-            <a href="/aboutus">About Us</a>
+            <Link to="/home">Home</Link>
+            <Link to="/veg">Vegetables</Link>
+            <Link to="/nonveg">Non-Veg</Link>
+            <Link to="/aboutus">About Us</Link>
           </div>
 
           <div className="hm-footer-links">
