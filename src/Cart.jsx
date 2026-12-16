@@ -4,10 +4,12 @@ import { clearCart, decrementCart, incrementCart, removeFromCart } from "./CartS
 import "./Cart.css";
 import { ToastContainer } from "react-toastify";
 import { toast } from "react-toastify";
+import {QRCode} from "react-qr-code";
 
 function Cart() {
 
   let cartItems = useSelector((globalState) => globalState.cart || []);
+  let totalAmount = cartItems.reduce( (total, item)=> total + (item.price * item.quantity), 0);
   let dispatch = useDispatch();
 
   return (
@@ -55,7 +57,8 @@ function Cart() {
         ))
 
       )}
-
+      <h1>The total Amount {totalAmount} </h1>
+      <QRCode value = {`upi://pay?pa=9346376201@axl&pn=MounikaStore&am=${totalAmount.toFixed(2)}&cu=INR`} />
     </div>
   );
 }
