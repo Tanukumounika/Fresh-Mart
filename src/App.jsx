@@ -9,10 +9,23 @@ import Cart from "./Cart.jsx";
 
 import { useSelector } from "react-redux";
 import "./App.css";
+import Register from "./Register.jsx";
+import Login from "./Login.jsx";
+import Desserts from "./Desserts.jsx";
+import Drinks from "./Drinks.jsx";
+
 
 function Navbar() {
   const cartItems = useSelector((state) => state.cart);
   const location = useLocation();
+  let user = JSON.parse(localStorage.getItem("loggedInUser"));
+  let logoutLogics = () =>{
+     // Remove logged in user
+    localStorage.removeItem("loggedInUser");
+
+    // Refresh page
+    window.location.reload();
+  }
 
   return (
     <header className="main-navbar">
@@ -45,11 +58,26 @@ function Navbar() {
         </Link>
 
         <Link
+          to="/desserts"
+          className={location.pathname === "/desserts" ? "active" : ""}
+        >
+          Desserts
+        </Link>
+
+        <Link
+          to="/drinks"
+          className={location.pathname === "/drinks" ? "active" : ""}
+        >
+          Drinks
+        </Link>
+
+        <Link
           to="/aboutus"
           className={location.pathname === "/aboutus" ? "active" : ""}
         >
           About Us
         </Link>
+
 
         <Link
           to="/cart"
@@ -57,6 +85,21 @@ function Navbar() {
         >
           🛒 Cart ({cartItems.length})
         </Link>
+
+        <Link to="/register" className="nav-link">
+            <span>Register</span>
+        </Link>
+         {user ? (
+              <>
+                <span>Welcome {user.email}</span>
+		           <button onClick={logoutLogics}>Logout</button>
+               </>
+            ): (
+            <Link to="/login" className="nav-link">
+              <span>Login</span>
+            </Link>
+            )}
+           
 
       </nav>
 
@@ -75,8 +118,12 @@ function App() {
         <Route path="/home" element={<Home />} />
         <Route path="/veg" element={<Veg />} />
         <Route path="/nonveg" element={<NonVeg />} />
+        <Route path="/desserts" element={<Desserts />} />
+        <Route path="/drinks" element={<Drinks />} />
         <Route path="/aboutus" element={<AboutUs />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} />
       </Routes>
 
     </BrowserRouter>

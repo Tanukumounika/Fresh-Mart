@@ -753,3 +753,214 @@ html {
     gap: 12px;
   }
 }
+/* FULL SCREEN WIDTH */
+
+.hm-page {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.hm-navbar {
+  width: 100%;
+}
+
+.hm-nav-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 40px;
+}
+
+.hm-hero {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+
+.hm-search-section {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 40px;
+}
+
+.hm-category-section,
+.hm-popular-section {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 40px;
+}
+
+.hm-offer-section {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 0;
+}
+
+.hm-benefits {
+  width: 100%;
+}
+
+.hm-footer-main {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+body {
+  overflow-x: hidden;
+}html, body, #root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.hm-page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.hm-hero {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  border-radius: 0;
+}
+.hm-nav-inner,
+.hm-search-section,
+.hm-category-section,
+.hm-popular-section {
+  max-width: none;
+  width: 100%;
+}
+/* ZOMATO RED & WHITE THEME - HOME PAGE */
+
+/* Logo */
+.hm-logo {
+  color: #E23744;
+}
+
+.hm-logo span {
+  color: #252525;
+}
+
+/* Navbar */
+.hm-nav-links a:hover {
+  color: #E23744;
+}
+
+.hm-login {
+  background: #E23744;
+}
+
+/* Hero section */
+.hm-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 15, 15, .9),
+    rgba(30, 15, 15, .65),
+    rgba(30, 15, 15, .05)
+  );
+}
+
+.hm-hero-label {
+  color: #FFD9DC;
+}
+
+.hm-hero-buttons button {
+  background: #E23744;
+  border-color: #E23744;
+}
+
+.hm-hero-buttons button:hover {
+  background: #CB202D;
+}
+
+.hm-hero-buttons .hm-outline-btn:hover {
+  background: white;
+  color: #E23744;
+}
+
+/* Search section */
+.hm-search-content > div > span {
+  color: #E23744;
+}
+
+.hm-search-content h2 {
+  color: #1C1C1C;
+}
+
+.hm-search:focus-within {
+  border-color: #E23744;
+  box-shadow: 0 0 0 3px rgba(226, 55, 68, .1);
+}
+
+.hm-search-icon {
+  color: #E23744;
+}
+
+.hm-search-btn {
+  background: #E23744;
+}
+
+/* Headings */
+.hm-heading span {
+  color: #E23744;
+}
+
+.hm-heading h2 {
+  color: #1C1C1C;
+}
+
+/* Category cards */
+.hm-category-content span {
+  color: #FFD9DC;
+}
+
+.hm-category-content button {
+  background: #E23744;
+}
+
+/* Offer section */
+.hm-offer-section {
+  background: #FFF1F2;
+}
+
+.hm-offer-content > span {
+  color: #E23744;
+}
+
+.hm-offer-content h2 {
+  color: #1C1C1C;
+}
+
+.hm-offer-content button {
+  background: #E23744;
+}
+
+/* Popular section */
+.hm-popular-card > span {
+  color: #E23744;
+}
+
+/* Benefits */
+.hm-benefits {
+  background: #F8F8F8;
+}
+
+/* Footer */
+.hm-footer {
+  background: #1C1C1C;
+}
+
+.hm-footer-brand h2 {
+  color: #E23744;
+}
+
+.hm-footer-links a:hover {
+  color: #E23744;
+}
