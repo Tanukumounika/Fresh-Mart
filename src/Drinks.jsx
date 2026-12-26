@@ -1,14 +1,35 @@
+// Importing React to create the component
 import React from "react";
+
+// Importing CSS file for Drinks page styling
 import "./Drinks.css";
+
+// useDispatch is used to send actions to the Redux store
 import { useDispatch } from "react-redux";
+
+// addToCart is the Redux action used to add products to cart
 import { addToCart } from "./CartSlice";
 
+// Importing Toastify CSS for notification styling
 import 'react-toastify/dist/ReactToastify.css';
+
+// toast displays notification messages
+// ToastContainer displays notifications on the screen
 import { toast, ToastContainer } from "react-toastify";
 
+// Creating Drinks component
 function Drinks() {
 
+  // Array containing all drinks product details
   const drinks = [
+
+    // Each object represents one drink product
+    // id       = Unique product ID
+    // name     = Product name
+    // price    = Product price
+    // quantity = Product quantity
+    // image    = Product image URL
+
     { id: 1, name: "Orange Juice", price: 80, quantity: "500 ml", image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500" },
 
     { id: 2, name: "Mango Juice", price: 90, quantity: "500 ml", image: "https://images.unsplash.com/photo-1605027990121-3b5b5a7e2f2b?w=500" },
@@ -50,41 +71,67 @@ function Drinks() {
     { id: 20, name: "Mixed Fruit Juice", price: 120, quantity: "500 ml", image: "https://images.unsplash.com/photo-1497534446932-c925b458314e?w=500" }
   ];
 
+  // useDispatch connects this component with Redux
   let dispatch = useDispatch();
 
+  // Returning JSX to display drinks products
   return (
     <div className="drinks-container">
 
+      {/* ToastContainer displays notification messages */}
+      {/* position defines where the notification appears */}
+      {/* autoClose closes notification after 5000 milliseconds */}
       <ToastContainer position="top-center" autoClose={5000} />
 
+      {/* Grid layout for displaying all drinks */}
       <div className="drinks-grid">
 
+        {/* map() loops through the drinks array */}
+        {/* item represents each drink object */}
         {drinks.map((item) => (
 
+          // Creating an individual drink card
+          // key uniquely identifies each product
           <div className="drinks-card" key={item.id}>
 
+            {/* Product image section */}
             <div className="drinks-image">
 
+              {/* Displaying drink image */}
+              {/* alt provides alternative text for the image */}
               <img src={item.image} alt={item.name} />
 
+              {/* Fresh badge displayed on the image */}
               <span className="fresh-badge">Fresh</span>
 
             </div>
 
+            {/* Product details section */}
             <div className="drinks-details">
 
+              {/* Displaying drink name */}
               <h3>{item.name}</h3>
 
+              {/* Displaying drink quantity */}
               <p>{item.quantity}</p>
 
+              {/* Price and button section */}
               <div className="drinks-footer">
 
+                {/* Displaying product price */}
                 <h3>₹{item.price}</h3>
 
+                {/* Add to Cart button */}
                 <button
                   onClick={() => {
+
+                    // Sends addToCart action to Redux
+                    // item contains the selected drink details
                     dispatch(addToCart(item));
+
+                    // Displays success notification
                     toast.success(`Product ${item.name} added to cart successfully!`);
+
                   }}
                 >
                   Add to Cart
@@ -104,4 +151,6 @@ function Drinks() {
   );
 }
 
+// Exporting Drinks component
+// So that it can be imported and used in App.jsx
 export default Drinks;

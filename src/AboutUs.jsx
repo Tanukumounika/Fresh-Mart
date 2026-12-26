@@ -1,12 +1,18 @@
+// Importing React to create the component
 import React from "react";
+
+// Importing CSS file for About Us page styling
 import "./AboutUs.css";
 
+// Creating AboutUs component
 function AboutUs() {
 
+  // Function used to navigate to another page
   const goTo = (path) => {
     window.location.href = path;
   };
 
+  // Array containing the features of Fresh Mart
   const features = [
     {
       icon: "🥬",
@@ -30,6 +36,7 @@ function AboutUs() {
     }
   ];
 
+  // Array containing product category details
   const products = [
     {
       title: "Fresh Vegetables",
@@ -45,25 +52,20 @@ function AboutUs() {
     }
   ];
 
+  // Returning JSX to display the About Us page
   return (
     <div className="about-page">
 
-      {/* NAVBAR */}
-
+      {/* NAVBAR SECTION */}
       <nav className="about-navbar">
 
+        {/* Logo and brand name */}
         <a href="/" className="about-logo">
           TagoreVeera's <span>Fresh Mart</span>
           <small>FRESHNESS YOU CAN TRUST</small>
         </a>
 
-        <div className="about-nav-links">
-          <a href="/">Home</a>
-          <a href="/veg">Vegetables</a>
-          <a href="/nonveg">Non-Veg</a>
-          <a href="/about">About Us</a>
-        </div>
-
+        {/* Button navigates to vegetables page */}
         <button onClick={() => goTo("/veg")}>
           Shop Now
         </button>
@@ -71,7 +73,6 @@ function AboutUs() {
       </nav>
 
       {/* HERO SECTION */}
-
       <section className="about-hero">
 
         <div className="about-hero-overlay"></div>
@@ -99,8 +100,7 @@ function AboutUs() {
 
       </section>
 
-      {/* ABOUT INTRODUCTION */}
-
+      {/* ABOUT INTRODUCTION SECTION */}
       <section className="about-intro">
 
         <div className="about-intro-image">
@@ -141,8 +141,7 @@ function AboutUs() {
 
       </section>
 
-      {/* MISSION AND VISION */}
-
+      {/* MISSION AND VISION SECTION */}
       <section className="about-mission">
 
         <div className="about-mission-card">
@@ -173,8 +172,7 @@ function AboutUs() {
 
       </section>
 
-      {/* WHY CHOOSE US */}
-
+      {/* WHY CHOOSE US SECTION */}
       <section className="about-features">
 
         <div className="about-heading">
@@ -189,6 +187,7 @@ function AboutUs() {
 
         </div>
 
+        {/* Displaying all features using map() */}
         <div className="about-feature-grid">
 
           {features.map((item, index) => (
@@ -211,8 +210,7 @@ function AboutUs() {
 
       </section>
 
-      {/* OUR PRODUCTS */}
-
+      {/* OUR PRODUCTS SECTION */}
       <section className="about-services">
 
         <div className="about-heading">
@@ -227,6 +225,7 @@ function AboutUs() {
 
         </div>
 
+        {/* Displaying product cards using map() */}
         <div className="about-service-grid">
 
           {products.map((item, index) => (
@@ -257,8 +256,7 @@ function AboutUs() {
 
       </section>
 
-      {/* QUALITY SECTION */}
-
+      {/* QUALITY PROMISE SECTION */}
       <section className="about-quality">
 
         <div className="about-quality-content">
@@ -284,8 +282,7 @@ function AboutUs() {
 
       </section>
 
-      {/* CONTACT CTA */}
-
+      {/* CONTACT / CALL TO ACTION SECTION */}
       <section className="about-contact">
 
         <h2>Thank You for Choosing TagoreVeera's Fresh Mart!</h2>
@@ -301,12 +298,12 @@ function AboutUs() {
 
       </section>
 
-      {/* FOOTER */}
-
+      {/* FOOTER SECTION */}
       <footer className="about-footer">
 
         <div className="about-footer-main">
 
+          {/* Brand information */}
           <div>
             <h2>TagoreVeera's <span>Fresh Mart</span></h2>
 
@@ -316,6 +313,7 @@ function AboutUs() {
             </p>
           </div>
 
+          {/* Quick navigation links */}
           <div>
             <h3>Quick Links</h3>
             <a href="/">Home</a>
@@ -324,6 +322,7 @@ function AboutUs() {
             <a href="/about">About Us</a>
           </div>
 
+          {/* Product categories */}
           <div>
             <h3>Our Products</h3>
             <p>Fresh Vegetables</p>
@@ -333,6 +332,7 @@ function AboutUs() {
 
         </div>
 
+        {/* Copyright information */}
         <div className="about-footer-bottom">
           © 2026 TagoreVeera's Fresh Mart. All Rights Reserved.
         </div>
@@ -343,4 +343,5 @@ function AboutUs() {
   );
 }
 
+// Exporting AboutUs component
 export default AboutUs;

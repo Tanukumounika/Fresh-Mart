@@ -1,25 +1,44 @@
+// Import React
 import React from "react";
+
+// Import useForm from React Hook Form
 import { useForm } from "react-hook-form";
+import "./Register.css";
+
 
 function Register() {
+
+  // useForm() provides three important functions
   const { register, handleSubmit, reset } = useForm();
 
+  // This function executes when the user submits the registration form
   let registerLogics = (userdata) => {
-    // get the users from local storage
+
+    // Get the existing users from Local Storage
+    // JSON.parse() converts stored string data into a JavaScript array
+    // If no users are available, create an empty array
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
-    //add the users to exisintg array
+    // Add the newly registered user's details to the existing array
     users.push(userdata);
 
-    //set the data to localstorge.
+    // Store the updated users array in Local Storage
+    // JSON.stringify() converts the array into a string
     localStorage.setItem("users", JSON.stringify(users));
+
+    // Display registration success message
     alert("Registration successful!");
+
+    // Clear all input fields after successful registration
     reset();
   };
 
   return (
     <>
+      {/* Form submits data to registerLogics */}
       <form onSubmit={handleSubmit(registerLogics)}>
+
+        {/* Username input field */}
         <input
           type="text"
           placeholder="Enter User name"
@@ -27,6 +46,7 @@ function Register() {
         />
         <br></br>
 
+        {/* Password input field */}
         <input
           type="password"
           placeholder="Enter Password"
@@ -34,6 +54,7 @@ function Register() {
         />
         <br></br>
 
+        {/* Email input field */}
         <input
           type="email"
           placeholder="Enter Email Address"
@@ -41,6 +62,7 @@ function Register() {
         />
         <br></br>
 
+        {/* Phone number input field */}
         <input
           type="number"
           placeholder="Phone Number"
@@ -48,10 +70,13 @@ function Register() {
         />
         <br></br>
 
-        <button type="submit"> Register </button>
+        {/* Submit button */}
+        <button type="submit">Register</button>
+
       </form>
     </>
   );
 }
 
+// Export Register component
 export default Register;

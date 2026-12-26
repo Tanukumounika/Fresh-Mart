@@ -1,14 +1,35 @@
+// Importing React to create the component
 import React from "react";
+
+// Importing CSS file for desserts page styling
 import "./Desserts.css";
+
+// useDispatch is used to send actions to the Redux store
 import { useDispatch } from "react-redux";
+
+// addToCart is the Redux action used to add products to the cart
 import { addToCart } from "./CartSlice";
 
+// Importing Toastify CSS for notification styling
 import 'react-toastify/dist/ReactToastify.css';
+
+// toast is used to display success messages
+// ToastContainer is the place where notifications appear
 import { toast, ToastContainer } from "react-toastify";
 
+// Creating Desserts component
 function Desserts() {
 
+  // Array containing all dessert product details
   const desserts = [
+
+    // Each object represents one dessert product
+    // id      = Unique product ID
+    // name    = Product name
+    // price   = Product price
+    // quantity = Product quantity
+    // image   = Product image URL
+
     { id: 1, name: "Chocolate Cake", price: 250, quantity: "1 Kg", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" },
 
     { id: 2, name: "Ice Cream", price: 100, quantity: "1 Cup", image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" },
@@ -50,40 +71,64 @@ function Desserts() {
     { id: 20, name: "Chocolate Donut", price: 70, quantity: "1 Piece", image: "https://images.unsplash.com/photo-1527515545081-5db817172677?w=500" }
   ];
 
+  // useDispatch connects this component with the Redux store
   let dispatch = useDispatch();
 
+  // Returning JSX to display dessert products
   return (
     <div className="desserts-container">
 
+      {/* ToastContainer displays success notifications */}
+      {/* position = notification location */}
+      {/* autoClose = notification disappears after 5000 milliseconds */}
       <ToastContainer position="top-center" autoClose={5000} />
 
+      {/* Grid layout for displaying all dessert cards */}
       <div className="desserts-grid">
 
+        {/* map() loops through the desserts array */}
+        {/* item represents each dessert object */}
         {desserts.map((item) => (
 
+          // Creating an individual dessert card
+          // key uniquely identifies each product in React
           <div className="desserts-card" key={item.id}>
 
+            {/* Image section */}
             <div className="desserts-image">
 
+              {/* Displaying product image and alternative text */}
               <img src={item.image} alt={item.name} />
 
+              {/* Fresh badge displayed on the image */}
               <span className="fresh-badge">Fresh</span>
 
             </div>
 
+            {/* Product details section */}
             <div className="desserts-details">
 
+              {/* Displaying dessert name */}
               <h3>{item.name}</h3>
 
+              {/* Displaying dessert quantity */}
               <p>{item.quantity}</p>
 
+              {/* Price and Add to Cart button section */}
               <div className="desserts-footer">
 
+                {/* Displaying product price */}
                 <h3>₹{item.price}</h3>
 
+                {/* Button to add the selected dessert to the cart */}
                 <button
                   onClick={() => {
+
+                    // dispatch sends addToCart action to Redux
+                    // Selected product details are passed as payload
                     dispatch(addToCart(item));
+
+                    // Displays success notification after adding product
                     toast.success(`Product ${item.name} added to cart successfully!`);
                   }}
                 >
@@ -104,4 +149,6 @@ function Desserts() {
   );
 }
 
+// Exporting Desserts component
+// So that it can be imported and used in App.jsx
 export default Desserts;
